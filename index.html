@@ -1,357 +1,1563 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAUDIART — Gauvin Digital Art | Visuels & Vidéos Produits (FCFA)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            cream: {
-              50: '#FDFBF7',
-              100: '#F8F4EC',
-              200: '#EFE7D6',
-              300: '#E2D4B7',
-            },
-            oak: {
-              500: '#B5895A',
-              600: '#966E44',
-              700: '#785533',
-            },
-            sage: {
-              50: '#F2F7F4',
-              100: '#E0ECE5',
-              600: '#2E6F56',
-              700: '#235743',
-              800: '#1B4334',
-              900: '#133126',
-            }
-          }
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAUDIART — Studio de Direction Artistique, Visuels Fixes & Vidéo</title>
+  <meta name="description" content="GAUDIART — Studio de direction artistique, création de visuels fixes haute précision et production vidéo sur mesure (formats courts et longs)." />
+  <link rel="icon" type="image/png" href="assets/logo-symbole.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #08080c;
+      --bg-elevated: #0f1017;
+      --bg-card: #13151f;
+      --bg-card-hover: #181b28;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --accent-gold: #facc15;
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --accent-orange: #f97316;
+      --gradient-brand: linear-gradient(135deg, #7c3aed 0%, #ec4899 52%, #f97316 100%);
+      --whatsapp: #25d366;
+      --whatsapp-dark: #16a34a;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --container: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Ambient Glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(124, 58, 237, 0.13), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(236, 72, 153, 0.10), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(249, 115, 22, 0.08), transparent 45%);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 8, 12, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-symbol {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .brand-wordmark {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      /* Garde GAUDI bien lisible sur fond sombre si le PNG a du bleu foncé */
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.26);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #052e16;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.24);
+    }
+
+    .btn-whatsapp:hover {
+      background: #2fe070;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px var(--accent-gold);
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.7rem, 5vw, 4.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Showreel Card */
+    .showreel-stack {
+      display: grid;
+      gap: 16px;
+      justify-items: center;
+    }
+
+    .logo-reel-box {
+      width: 100%;
+      max-width: 380px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #000;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo-reel-box video {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #050508;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .phone-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reel-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.75rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #c084fc;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Qui sommes-nous */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .manifesto-text p {
+      color: #d1d5db;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .manifesto-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ethics-box {
+      background: linear-gradient(160deg, rgba(124, 58, 237, 0.14), rgba(19, 21, 31, 0.95));
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .ethics-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pillars-list {
+      display: grid;
+      gap: 12px;
+      list-style: none;
+      font-size: 0.93rem;
+      color: #e5e7eb;
+    }
+
+    .pillars-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .pillars-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--accent-gold);
+    }
+
+    /* Réalisations & Secteurs */
+    .case-study-banner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .case-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .spec-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+
+    .media-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .media-thumb {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      background: #0a0b10;
+      overflow: hidden;
+    }
+
+    .media-thumb img,
+    .media-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .media-card:hover .media-thumb img {
+      transform: scale(1.03);
+    }
+
+    .media-caption {
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .media-caption strong {
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .media-caption span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .media-type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .sector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .sector-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .sector-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Méthode */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .step-num {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2rem;
+      line-height: 1;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Offres & Simulateur */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+
+    .offer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .offer-card.featured {
+      background: linear-gradient(175deg, rgba(124, 58, 237, 0.16), rgba(19, 21, 31, 0.98));
+      border-color: rgba(236, 72, 153, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .offer-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gradient-brand);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .offer-price {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 10px 0 6px;
+    }
+
+    .offer-price small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .offer-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #d1d5db;
+      margin-top: 16px;
+    }
+
+    .offer-list li::before {
+      content: "✓ ";
+      color: var(--whatsapp);
+      font-weight: 700;
+    }
+
+    /* Configurateur */
+    .simulator-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 7px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #c084fc;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .check-card input {
+      width: 18px;
+      height: 18px;
+      accent-color: #ec4899;
+    }
+
+    .summary-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .summary-lines {
+      display: grid;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #d1d5db;
+    }
+
+    .total-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .total-amount {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .split-payment {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: var(--whatsapp);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 4, 8, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 900px;
+      max-height: 90vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-media img,
+    .lightbox-media video {
+      max-height: 78vh;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .manifesto-grid,
+      .simulator-box {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid,
+      .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sectors-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
       }
     }
-  </script>
+
+    @media (max-width: 620px) {
+      .gallery-grid,
+      .offers-grid,
+      .sectors-grid,
+      .steps-grid,
+      .form-row,
+      .secondary-actions,
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body class="bg-cream-50 text-stone-800 font-sans antialiased">
+<body>
+  <div class="ambient-glow"></div>
 
-  <!-- Notification flottante -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="bg-sage-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-sage-600">
-      <svg class="w-5 h-5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-      </svg>
-      <span id="toast-text">Copié !</span>
-    </div>
-  </div>
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="GAUDIART Accueil">
+        <img src="assets/logo-symbole.png" alt="Symbole GAUDIART" class="brand-symbol" />
+        <img src="assets/logo-wordmark.png" alt="GAUDIART" class="brand-wordmark" />
+      </a>
 
-  <!-- En-tête GAUDIART -->
-  <header class="bg-white border-b border-cream-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-base sm:text-lg font-bold tracking-wide text-sage-800">GAUDIART</span>
-          <span class="text-xs font-medium text-stone-500">• Gauvin Digital Art</span>
-          <span class="text-[11px] font-semibold bg-sage-50 text-sage-800 px-2.5 py-0.5 rounded-full border border-sage-200">
-            0 FCFA d'hébergement
-          </span>
-        </div>
-        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
-          Direction artistique, visuels fixes & vidéos verticales 9:16 produits — Côte d'Ivoire
-        </p>
-      </div>
+      <ul class="nav-links">
+        <li><a href="#studio">Qui sommes-nous</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#offres">Offres & Devis</a></li>
+      </ul>
 
-      <div class="flex items-center gap-2.5">
-        <a href="#realisations" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream-100 hover:bg-cream-200 text-stone-800 border border-cream-300 transition">
-          Réalisations
-        </a>
-        <a href="#devis-gaudiart" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sage-700 hover:bg-sage-800 text-white shadow-sm transition">
-          Devis & Brief
-        </a>
-      </div>
+      <a href="#simulateur" class="btn btn-primary">Lancer un projet</a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
-
-    <!-- Présentation GAUDIART -->
-    <section class="bg-white rounded-2xl border border-cream-200 shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-8 space-y-4">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider text-oak-700">
-          GAUDIART — Gauvin Digital Art
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-          Des visuels fixes et vidéos verticales 9:16 qui respectent l'identité réelle de vos produits
-        </h1>
-        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-          Chez <strong>GAUDIART</strong>, chaque commande suit une méthode contrôlée : fidélité stricte aux dimensions et mentions de votre emballage, validation de l'image fixe avant la production vidéo <strong>1080p • 24 fps</strong>, musique douce et voix off française adaptée à la Côte d'Ivoire.
-        </p>
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <span class="text-xs font-semibold bg-sage-50 text-sage-800 px-3 py-1.5 rounded-lg border border-sage-200">
-            Pack Essentiel : 45 000 FCFA
-          </span>
-          <span class="text-xs font-semibold bg-cream-100 text-stone-800 px-3 py-1.5 rounded-lg border border-cream-300">
-            Livraison : 4 jours ouvrés
-          </span>
-          <span class="text-xs font-semibold bg-cream-100 text-stone-800 px-3 py-1.5 rounded-lg border border-cream-300">
-            2 tours de révision inclus
-          </span>
-          <span class="text-xs font-semibold bg-cream-100 text-stone-800 px-3 py-1.5 rounded-lg border border-cream-300">
-            Paiement 50 % / 50 %
-          </span>
-        </div>
-      </div>
-
-      <div class="lg:col-span-4 bg-sage-900 text-white rounded-2xl p-5 space-y-3">
-        <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Standards GAUDIART</p>
-        <ul class="text-xs sm:text-sm text-sage-50 space-y-2 leading-relaxed">
-          <li>• <strong>Échelle & textes verrouillés :</strong> aucune déformation de pot, flacon ou étiquette.</li>
-          <li>• <strong>Image fixe puis vidéo 9:16 :</strong> contrôle qualité avant animation 1080p 24 fps.</li>
-          <li>• <strong>Éthique réseaux sociaux :</strong> aucun visage réel d'enfant diffusé publiquement.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Étude de cas : Amen cosmétiques -->
-    <section id="realisations" class="bg-white rounded-2xl border border-cream-200 shadow-sm p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cream-200 pb-4">
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <div class="container hero-grid">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-oak-700">Étude de cas phare — GAUDIART</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
-            Amen cosmétiques — Baume traditionnel (100 g / 100 ml)
-          </h2>
-        </div>
-        <span class="self-start sm:self-auto text-xs font-semibold bg-sage-100 text-sage-800 px-3 py-1.5 rounded-full">
-          Format 9:16 • 1080p • 24 fps
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="rounded-xl bg-cream-50 border border-cream-200 p-5 space-y-2">
-          <h3 class="text-sm font-bold text-stone-900">1. Fidélité produit & échelle</h3>
-          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            Conservation des proportions compactes du pot de poche (<strong>6,8 cm × 5,2 cm</strong>, 100 g / 100 ml) sans effet « pot géant », avec lisibilité nette des mentions <strong>"Amen cosmétiques"</strong>, <strong>"BAUME TRADITIONNEL"</strong> et <strong>"DEPUIS 1924"</strong>.
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Studio de Direction Artistique & Production Visuelle
+          </div>
+          <h1>
+            Des visuels fixes de précision et des <span class="gradient-text">vidéos sur mesure</span> pour révéler chaque marque.
+          </h1>
+          <p class="hero-lead">
+            <strong>GAUDIART</strong> accompagne les marques, créateurs et entreprises dans la conception de photographies produit haute fidélité, d'illustrations éditoriales et de vidéos publicitaires courtes ou longues calibrées pour captiver dès la première seconde.
           </p>
-        </div>
 
-        <div class="rounded-xl bg-cream-50 border border-cream-200 p-5 space-y-2">
-          <h3 class="text-sm font-bold text-stone-900">2. Direction artistique 50 mm</h3>
-          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            Esthétique type objectif <strong>50 mm</strong> à faible profondeur de champ sur <strong>table en chêne clair</strong>, murs à l'<strong>enduit crème</strong> et <strong>ombres légères de palmiers</strong>, avec contrôle strict de l'anatomie des mains ou absence de main parasite.
-          </p>
-        </div>
-
-        <div class="rounded-xl bg-cream-50 border border-cream-200 p-5 space-y-2">
-          <h3 class="text-sm font-bold text-stone-900">3. Vidéo verticale & voix off FR</h3>
-          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            Vidéo verticale <strong>9:16</strong> en <strong>1080p à 24 fps</strong> réalisée après validation de l'image fixe, accompagnée d'une musique douce et d'une <strong>voix off française adaptée à la Côte d'Ivoire</strong>, sans piste anglaise indésirable.
-          </p>
-        </div>
-      </div>
-
-      <!-- Emplacement optionnel pour vos fichiers locaux dans assets/ -->
-      <div class="rounded-xl bg-cream-100/80 border border-cream-300 p-4 text-xs text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span>
-          <strong>Astuce GAUDIART :</strong> déposez vos fichiers finaux dans un dossier <code>assets/</code> (ex. <code>assets/amen-fixe.jpg</code> et <code>assets/amen-video.mp4</code>) pour les relier facilement à cette vitrine.
-        </span>
-      </div>
-    </section>
-
-    <!-- Configurateur de devis & brief GAUDIART -->
-    <section id="devis-gaudiart" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 bg-white rounded-2xl border border-cream-200 shadow-sm p-6 space-y-6">
-        <div>
-          <h2 class="text-xl font-bold text-stone-900">Simulateur de Devis (FCFA) & Préparation de Brief</h2>
-          <p class="text-xs sm:text-sm text-stone-500 mt-1">
-            Socle : <strong>Pack Essentiel Produit à 45 000 FCFA</strong> (3 visuels fixes + 1 vidéo 9:16 1080p 24 fps avec musique douce & voix off FR, 2 révisions, livraison en 4 jours ouvrés).
-          </p>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl border border-cream-300 bg-cream-50/70">
-            <div>
-              <p class="text-sm font-semibold text-stone-900">Visuels fixes supplémentaires</p>
-              <p class="text-xs text-stone-500">+10 000 FCFA / visuel (3 inclus dans le pack)</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="stepVal('opt-visuels', -1)" class="w-8 h-8 rounded-lg bg-white border border-cream-300 font-bold text-stone-700">-</button>
-              <input type="number" id="opt-visuels" value="0" min="0" max="50" onchange="recompute()" class="w-12 text-center rounded-lg border border-cream-300 bg-white py-1 text-sm font-bold">
-              <button type="button" onclick="stepVal('opt-visuels', 1)" class="w-8 h-8 rounded-lg bg-white border border-cream-300 font-bold text-stone-700">+</button>
-            </div>
+          <div class="hero-actions">
+            <a href="#simulateur" class="btn btn-primary">Estimer mon projet en FCFA</a>
+            <a href="#realisations" class="btn btn-secondary">Découvrir nos réalisations</a>
           </div>
 
-          <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl border border-cream-300 bg-cream-50/70">
-            <div>
-              <p class="text-sm font-semibold text-stone-900">Vidéos 9:16 supplémentaires</p>
-              <p class="text-xs text-stone-500">+25 000 FCFA / vidéo (1 incluse dans le pack)</p>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>Image verrouillée</strong>
+              <span>Validation fixe avant toute vidéo</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="stepVal('opt-videos', -1)" class="w-8 h-8 rounded-lg bg-white border border-cream-300 font-bold text-stone-700">-</button>
-              <input type="number" id="opt-videos" value="0" min="0" max="20" onchange="recompute()" class="w-12 text-center rounded-lg border border-cream-300 bg-white py-1 text-sm font-bold">
-              <button type="button" onclick="stepVal('opt-videos', 1)" class="w-8 h-8 rounded-lg bg-white border border-cream-300 font-bold text-stone-700">+</button>
+            <div class="metric">
+              <strong>4 jours ouvrés</strong>
+              <span>Délai standard de production HD</span>
             </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl border border-cream-300 bg-cream-50/70">
-            <div>
-              <p class="text-sm font-semibold text-stone-900">Tours de révision supplémentaires</p>
-              <p class="text-xs text-stone-500">+7 500 FCFA / tour (2 inclus dans le pack)</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="stepVal('opt-revisions', -1)" class="w-8 h-8 rounded-lg bg-white border border-cream-300 font-bold text-stone-700">-</button>
-              <input type="number" id="opt-revisions" value="0" min="0" max="20" onchange="recompute()" class="w-12 text-center rounded-lg border border-cream-300 bg-white py-1 text-sm font-bold">
-              <button type="button" onclick="stepVal('opt-revisions', 1)" class="w-8 h-8 rounded-lg bg-white border border-cream-300 font-bold text-stone-700">+</button>
+            <div class="metric">
+              <strong>Court & Long</strong>
+              <span>Vidéo facturée par tranche de 30 s</span>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-cream-200">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Marque / Produit client</label>
-            <input type="text" id="brief-marque" value="Amen cosmétiques — Baume traditionnel" oninput="recompute()" class="w-full rounded-xl border border-cream-300 bg-cream-50/60 px-3.5 py-2 text-sm">
+        <div class="showreel-stack">
+          <div class="logo-reel-box">
+            <video src="assets/logo-anime.webm" autoplay loop muted playsinline></video>
           </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Format & dimensions exactes</label>
-            <input type="text" id="brief-dimensions" value="Pot de poche 100 g / 100 ml (6,8 cm × 5,2 cm)" oninput="recompute()" class="w-full rounded-xl border border-cream-300 bg-cream-50/60 px-3.5 py-2 text-sm">
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Mentions obligatoires sur l'étiquette</label>
-            <input type="text" id="brief-mentions" value='"Amen cosmétiques", "BAUME TRADITIONNEL", "DEPUIS 1924"' oninput="recompute()" class="w-full rounded-xl border border-cream-300 bg-cream-50/60 px-3.5 py-2 text-sm">
+
+          <div class="phone-frame">
+            <div class="reel-badge">
+              <span>Showreel • Amen cosmétiques</span>
+              <span>9:16 • 1080p</span>
+            </div>
+            <video src="assets-baume-amen/baume-pub.mp4" controls autoplay loop muted playsinline></video>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-4 rounded-xl bg-stone-900 text-white">
-            <span class="block text-[11px] uppercase tracking-wider text-stone-400">Total Prestation</span>
-            <span id="out-total" class="block text-lg font-bold mt-1">45 000 FCFA</span>
-          </div>
-          <div class="p-4 rounded-xl bg-oak-500/15 border border-oak-500/30">
-            <span class="block text-[11px] uppercase tracking-wider text-oak-700 font-semibold">Acompte 50 %</span>
-            <span id="out-acompte" class="block text-lg font-bold text-oak-700 mt-1">22 500 FCFA</span>
-          </div>
-          <div class="p-4 rounded-xl bg-sage-50 border border-sage-200">
-            <span class="block text-[11px] uppercase tracking-wider text-sage-800 font-semibold">Solde 50 % (Livraison)</span>
-            <span id="out-solde" class="block text-lg font-bold text-sage-800 mt-1">22 500 FCFA</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-cream-200 shadow-sm p-6 flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-stone-900">Message Devis & Brief — GAUDIART</h3>
-            <span class="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">WhatsApp</span>
-          </div>
-          <p class="text-xs text-stone-500">
-            Copiez ce message pour l'envoyer sur WhatsApp Business avec votre client.
-          </p>
-          <textarea id="whatsapp-output" rows="16" readonly class="w-full rounded-xl border border-cream-300 bg-cream-50 p-4 text-xs sm:text-sm leading-relaxed text-stone-800 focus:outline-none"></textarea>
-        </div>
-
-        <button type="button" onclick="copyBrief()" class="w-full px-5 py-3 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-semibold shadow-sm transition">
-          Copier le message pour WhatsApp
-        </button>
       </div>
     </section>
 
+    <!-- Qui sommes-nous -->
+    <section id="studio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Qui sommes-nous</span>
+          <h2>L'exigence d'un grand studio au service de votre identité visuelle.</h2>
+          <p class="section-desc">
+            Chez GAUDIART, la technologie n'est jamais livrée brute : chaque cadre, chaque texture et chaque mouvement obéit à une direction artistique rigoureuse.
+          </p>
+        </div>
+
+        <div class="manifesto-grid">
+          <div class="card manifesto-text">
+            <p>
+              <strong>GAUDIART</strong> est un studio de direction artistique et de production visuelle spécialisé dans la création de visuels fixes et de films publicitaires sur mesure. Notre mission est de transformer un produit, un service ou un univers éditorial en une présence visuelle crédible, désirable et immédiatement mémorable.
+            </p>
+            <p>
+              Nous accordons une attention obsessionnelle à la fidélité des éléments réels : respect strict des proportions de vos packagings, lisibilité irréprochable des étiquettes, naturel des postures et cohérence lumineuse d'un plan à l'autre.
+            </p>
+            <p>
+              Qu'il s'agisse d'une série de visuels fixes pour vos réseaux sociaux, d'une couverture illustrée ou d'une vidéo narrative courte ou longue avec habillage sonore et voix off française, chaque livraison est pensée pour renforcer votre crédibilité commerciale.
+            </p>
+          </div>
+
+          <div class="card ethics-box">
+            <div>
+              <span class="ethics-pill">Charte Éthique & Engagements</span>
+              <h3 style="font-size: 1.35rem; margin: 14px 0 12px;">Nos garanties de production</h3>
+              <ul class="pillars-list">
+                <li><strong>Protection des mineurs :</strong> engagement strict à ne jamais diffuser le visage réel d'un enfant sur les réseaux sociaux, en privilégiant des alternatives illustrées ou anonymisées.</li>
+                <li><strong>Continuité produit :</strong> contrôle minutieux des dimensions, logos et mentions obligatoires sur chaque visuel.</li>
+                <li><strong>Validation par étape :</strong> approbation de l'image fixe avant la mise en mouvement vidéo.</li>
+              </ul>
+            </div>
+
+            <a href="#simulateur" class="btn btn-secondary" style="width: 100%;">Démarrer un brief avec le studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réalisations & Secteurs -->
+    <section id="realisations">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Réalisations & Savoir-faire</span>
+          <h2>Étude de cas phare & univers de création.</h2>
+          <p class="section-desc">
+            Cliquez sur chaque visuel ou séquence pour l'inspecter en grand format. Nos productions s'adaptent aussi bien aux produits physiques qu'aux projets éditoriaux et commerciaux.
+          </p>
+        </div>
+
+        <div class="case-study-banner">
+          <div>
+            <span class="section-tag" style="margin-bottom: 4px;">Projet de référence n° 01</span>
+            <h3 style="font-size: 1.4rem;">Amen cosmétiques — Baume Traditionnel</h3>
+            <p style="color: var(--text-muted); font-size: 0.93rem; margin-top: 4px;">
+              Direction artistique complète : visuels produit haute précision, mise en scène lumière naturelle 50 mm et capsule vidéo verticale avec voix off française.
+            </p>
+          </div>
+
+          <div class="case-specs">
+            <span class="spec-chip">Pot 100 g / 100 ml</span>
+            <span class="spec-chip">6,8 cm × 5,2 cm</span>
+            <span class="spec-chip">Optique 50 mm</span>
+            <span class="spec-chip">Vidéo 9:16 • 1080p • 24 fps</span>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="media-card" data-type="video" data-src="assets-baume-amen/baume-pub.mp4" data-title="Amen cosmétiques — Capsule Vidéo Promotionnelle">
+            <div class="media-thumb">
+              <video src="assets-baume-amen/baume-pub.mp4" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+            </div>
+            <div class="media-caption">
+              <div>
+                <strong>Capsule Vidéo Publicitaire</strong>
+                <span>Mouvement doux • Habillage sonore</span>
+              </div>
+              <span class="media-type">Vidéo MP4</span>
+            </div>
+          </article>
+
+          <article class="media-card" data-type="image" data-src="assets-baume-amen/baume.png" data-title="Amen cosmétiques — Visuel Produit Studio">
+            <div class="media-thumb">
+              <img src="assets-baume-amen/baume.png" alt="Amen cosmétiques Baume Traditionnel visuel principal" loading="lazy" />
+            </div>
+            <div class="media-caption">
+              <div>
+                <strong>Packshot Produit Calibré</strong>
+                <span>Proportions & étiquette vérifiées</span>
+              </div>
+              <span class="media-type">Visuel Fixe</span>
+            </div>
+          </article>
+
+          <article class="media-card" data-type="image" data-src="assets-baume-amen/baume-1.png" data-title="Amen cosmétiques — Scène Direction Artistique 01">
+            <div class="media-thumb">
+              <img src="assets-baume-amen/baume-1.png" alt="Amen cosmétiques mise en scène 1" loading="lazy" />
+            </div>
+            <div class="media-caption">
+              <div>
+                <strong>Mise en Scène Éditoriale I</strong>
+                <span>Lumière naturelle & textures</span>
+              </div>
+              <span class="media-type">Visuel Fixe</span>
+            </div>
+          </article>
+
+          <article class="media-card" data-type="image" data-src="assets-baume-amen/baume-2.png" data-title="Amen cosmétiques — Scène Direction Artistique 02">
+            <div class="media-thumb">
+              <img src="assets-baume-amen/baume-2.png" alt="Amen cosmétiques mise en scène 2" loading="lazy" />
+            </div>
+            <div class="media-caption">
+              <div>
+                <strong>Mise en Scène Éditoriale II</strong>
+                <span>Précision du geste & naturel</span>
+              </div>
+              <span class="media-type">Visuel Fixe</span>
+            </div>
+          </article>
+
+          <article class="media-card" data-type="image" data-src="assets-baume-amen/baume-3.png" data-title="Amen cosmétiques — Scène Direction Artistique 03">
+            <div class="media-thumb">
+              <img src="assets-baume-amen/baume-3.png" alt="Amen cosmétiques mise en scène 3" loading="lazy" />
+            </div>
+            <div class="media-caption">
+              <div>
+                <strong>Mise en Scène Éditoriale III</strong>
+                <span>Continuité esthétique campagne</span>
+              </div>
+              <span class="media-type">Visuel Fixe</span>
+            </div>
+          </article>
+
+          <article class="media-card" data-type="image" data-src="assets-baume-amen/baume-4.jpg" data-title="Amen cosmétiques — Déclinaison Campagne 04">
+            <div class="media-thumb">
+              <img src="assets-baume-amen/baume-4.jpg" alt="Amen cosmétiques déclinaison 4" loading="lazy" />
+            </div>
+            <div class="media-caption">
+              <div>
+                <strong>Déclinaison Campagne IV</strong>
+                <span>Format diffusion réseaux sociaux</span>
+              </div>
+              <span class="media-type">Visuel Fixe</span>
+            </div>
+          </article>
+        </div>
+
+        <h3 style="font-size: 1.35rem; margin-bottom: 18px;">Secteurs d'intervention sur mesure</h3>
+        <div class="sectors-grid">
+          <div class="sector-card">
+            <h3>Cosmétique & Soin</h3>
+            <p>Packshots haute précision, textures matières, rituels d'application et capsules produits.</p>
+          </div>
+          <div class="sector-card">
+            <h3>Agroalimentaire & Boissons</h3>
+            <p>Mise en valeur de produits gourmands, packagings locaux, menus visuels et spots promotionnels.</p>
+          </div>
+          <div class="sector-card">
+            <h3>Mode, Luxe & Accessoires</h3>
+            <p>Campagnes saisonnières, lookbooks, détails de fabrication et vidéos de présentation.</p>
+          </div>
+          <div class="sector-card">
+            <h3>Édition, Culture & Entreprises</h3>
+            <p>Couvertures de livres illustrées, affiches événementielles et présentations vidéo courtes ou longues.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Méthode -->
+    <section id="methode">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Protocole Studio</span>
+          <h2>Une méthode claire en 4 étapes, sans mauvaise surprise.</h2>
+          <p class="section-desc">
+            Chaque commande suit un circuit rigoureux pour garantir le respect de votre image de marque et des délais annoncés.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Brief & Références</h3>
+            <p>Vous nous transmettez vos photos produit, dimensions exactes, textes obligatoires et objectifs de diffusion.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Validation Image Fixe</h3>
+            <p>Nous concevons et calibrons d'abord les visuels fixes. Aucune animation n'est lancée sans votre accord sur l'image.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Production Vidéo & Son</h3>
+            <p>Mise en mouvement fluide (format court ou long par tranche de 30 s), musique d'ambiance et voix off française sur demande.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Livraison HD & Révisions</h3>
+            <p>Livraison sous 4 jours ouvrés (socle standard) avec 2 tours de révision inclus et remise des fichiers haute définition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offres & Simulateur -->
+    <section id="offres">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Tarification & Configurateur FCFA</span>
+          <h2>Des formules transparentes, modulables selon votre projet.</h2>
+          <p class="section-desc">
+            Composez votre commande à l'unité, profitez du Pack Lancement ou sollicitez une étude dédiée pour une campagne complexe.
+          </p>
+        </div>
+
+        <div class="offers-grid">
+          <div class="offer-card">
+            <div>
+              <span class="section-tag">À la carte</span>
+              <h3>Visuels Fixes & Vidéo au choix</h3>
+              <div class="offer-price">10 000 <small>FCFA / visuel</small></div>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Vidéo courte ou longue facturée par intervalle de 30 secondes à <strong>25 000 FCFA / tranche</strong>.
+              </p>
+              <ul class="offer-list">
+                <li>Visuel fixe calibré : 10 000 FCFA / unité</li>
+                <li>Vidéo (0–30 s, 31–60 s, etc.) : 25 000 FCFA / 30 s</li>
+                <li>Formats libres : 9:16, 16:9 ou 1:1</li>
+                <li>2 tours de révision inclus (7 500 FCFA / tour extra)</li>
+              </ul>
+            </div>
+            <a href="#simulateur" class="btn btn-secondary" onclick="selectPreset('custom')">Configurer à la carte</a>
+          </div>
+
+          <div class="offer-card featured">
+            <div>
+              <span class="offer-badge">Offre Recommandée</span>
+              <h3>Pack Lancement Produit</h3>
+              <div class="offer-price">45 000 <small>FCFA</small></div>
+              <p style="color: #e5e7eb; font-size: 0.92rem;">
+                L'essentiel complet pour lancer un produit avec cohérence (valeur unitaire 55 000 FCFA, soit <strong>10 000 FCFA d'économie</strong>).
+              </p>
+              <ul class="offer-list">
+                <li>3 visuels fixes haute définition</li>
+                <li>1 vidéo promotionnelle jusqu'à 30 secondes</li>
+                <li>Direction artistique & verrouillage produit</li>
+                <li>Livraison en 4 jours ouvrés • 2 révisions incluses</li>
+              </ul>
+            </div>
+            <a href="#simulateur" class="btn btn-primary" onclick="selectPreset('pack')">Choisir le Pack Lancement</a>
+          </div>
+
+          <div class="offer-card">
+            <div>
+              <span class="section-tag">Grands Projets</span>
+              <h3>Campagne Sur Mesure</h3>
+              <div class="offer-price">Sur étude <small>du brief</small></div>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Pour les lancements multi-produits, séries éditoriales ou films de marque nécessitant une scénarisation étendue.
+              </p>
+              <ul class="offer-list">
+                <li>Accompagnement multi-formats & déclinaisons</li>
+                <li>Vidéos longues multi-séquences & narration</li>
+                <li>Planning et devis personnalisés sous 24 h</li>
+                <li>Règlement 50 % à la commande, 50 % à la livraison</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/2250566226957?text=Bonjour%20GAUDIART%2C%20je%20souhaite%20discuter%20d'un%20projet%20sur%20mesure." target="_blank" rel="noopener" class="btn btn-secondary">Échanger sur WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Simulateur -->
+        <div id="simulateur" class="simulator-box">
+          <div class="form-grid">
+            <div>
+              <span class="section-tag">Simulateur de brief</span>
+              <h3 style="font-size: 1.65rem; margin-bottom: 6px;">Configurez votre devis instantané</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Ajustez vos quantités, puis envoyez directement le récapitulatif sur notre WhatsApp en un clic.
+              </p>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="clientName">Votre nom ou marque</label>
+                <input type="text" id="clientName" placeholder="Ex. Maison Kora" />
+              </div>
+              <div>
+                <label for="projectType">Secteur / Type de projet</label>
+                <select id="projectType">
+                  <option value="Cosmétique & Soin">Cosmétique & Soin</option>
+                  <option value="Agroalimentaire & Restauration">Agroalimentaire & Restauration</option>
+                  <option value="Mode & Accessoires">Mode & Accessoires</option>
+                  <option value="Édition & Couverture de livre">Édition & Couverture de livre</option>
+                  <option value="Commerce & Entreprise">Commerce & Entreprise</option>
+                  <option value="Autre projet sur mesure">Autre projet sur mesure</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="check-card">
+              <input type="checkbox" id="usePack" />
+              <div>
+                <strong>Activer le Pack Lancement Produit (45 000 FCFA)</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Inclut 3 visuels fixes + 1 vidéo jusqu'à 30 s (10 000 FCFA offerts)</div>
+              </div>
+            </label>
+
+            <div class="form-row">
+              <div>
+                <label for="visualCount" id="visualLabel">Nombre de visuels fixes (10 000 FCFA / unité)</label>
+                <input type="number" id="visualCount" min="0" max="50" value="3" />
+              </div>
+              <div>
+                <label for="videoSlices" id="videoLabel">Tranches vidéo de 30 s (25 000 FCFA / 30 s)</label>
+                <select id="videoSlices">
+                  <option value="0">Aucune vidéo (0 s)</option>
+                  <option value="1" selected>1 tranche — jusqu'à 30 secondes</option>
+                  <option value="2">2 tranches — jusqu'à 1 minute (60 s)</option>
+                  <option value="3">3 tranches — jusqu'à 1 min 30 (90 s)</option>
+                  <option value="4">4 tranches — jusqu'à 2 minutes (120 s)</option>
+                  <option value="6">6 tranches — jusqu'à 3 minutes (180 s)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="formatChoice">Format principal souhaité</label>
+                <select id="formatChoice">
+                  <option value="9:16 Vertical (Reels / TikTok / Shorts)">9:16 Vertical (Reels / TikTok / Shorts)</option>
+                  <option value="16:9 Paysage (YouTube / Web / TV)">16:9 Paysage (YouTube / Web / TV)</option>
+                  <option value="1:1 Carré (Instagram / Facebook)">1:1 Carré (Instagram / Facebook)</option>
+                  <option value="Multi-formats">Multi-formats</option>
+                </select>
+              </div>
+              <div>
+                <label for="extraRevisions">Tours de révision supplémentaires (7 500 FCFA)</label>
+                <input type="number" id="extraRevisions" min="0" max="10" value="0" />
+              </div>
+            </div>
+
+            <div>
+              <label for="projectNotes">Précisions sur votre besoin (produit, texte, voix off, délai souhaité)</label>
+              <textarea id="projectNotes" rows="3" placeholder="Décrivez brièvement votre produit ou l'ambiance souhaitée..."></textarea>
+            </div>
+          </div>
+
+          <div class="summary-panel">
+            <div>
+              <span class="section-tag">Récapitulatif estimatif</span>
+              <h4 style="font-size: 1.25rem; margin-bottom: 4px;">Votre commande GAUDIART</h4>
+              <p style="font-size: 0.83rem; color: var(--text-muted);">
+                2 tours de révision inclus • Délai indicatif : <strong id="deliveryEstimate">4 jours ouvrés</strong>
+              </p>
+
+              <div class="summary-lines" id="summaryLines"></div>
+
+              <div class="total-block">
+                <span>Total estimé</span>
+                <span class="total-amount" id="totalDisplay">45 000 FCFA</span>
+              </div>
+
+              <div class="split-payment" id="splitDisplay" style="margin-top: 14px;">
+                Acompte à la commande (50 %) : <strong>22 500 FCFA</strong><br />
+                Solde à la livraison HD (50 %) : <strong>22 500 FCFA</strong>
+              </div>
+            </div>
+
+            <div class="cta-stack">
+              <a id="whatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">
+                Envoyer sur WhatsApp (Prioritaire)
+              </a>
+
+              <div class="secondary-actions">
+                <a id="emailBtn" href="#" class="btn btn-secondary">Envoyer par e-mail</a>
+                <button type="button" id="copyBtn" class="btn btn-secondary">Copier le brief</button>
+              </div>
+
+              <div class="copy-feedback" id="copyFeedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="border-t border-cream-200 bg-white py-5 px-4 text-center text-xs text-stone-500">
-    <strong>GAUDIART (Gauvin Digital Art)</strong> • Pack Essentiel Produit : 45 000 FCFA • 4 jours ouvrés • 2 révisions • Paiement 50/50 • Hébergement 0 FCFA possible.
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo-symbole.png" alt="Symbole GAUDIART" class="brand-symbol" />
+        <strong>GAUDIART</strong>
+      </div>
+
+      <div>
+        WhatsApp : <a href="https://wa.me/2250566226957" target="_blank" rel="noopener" style="color: var(--text);">05 66 22 69 57</a> •
+        E-mail : <a href="mailto:studiogaudiart@gmail.com" style="color: var(--text);">studiogaudiart@gmail.com</a>
+      </div>
+
+      <div>© <span id="year"></span> GAUDIART. Tous droits réservés.</div>
+    </div>
   </footer>
 
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose">Fermer ✕</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div id="lightboxTitle" style="color: #e5e7eb; font-weight: 600;"></div>
+    </div>
+  </div>
+
   <script>
-    function fmt(n) {
-      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const WHATSAPP_NUMBER = '2250566226957';
+    const STUDIO_EMAIL = 'studiogaudiart@gmail.com';
+
+    const clientNameEl = document.getElementById('clientName');
+    const projectTypeEl = document.getElementById('projectType');
+    const usePackEl = document.getElementById('usePack');
+    const visualCountEl = document.getElementById('visualCount');
+    const videoSlicesEl = document.getElementById('videoSlices');
+    const formatChoiceEl = document.getElementById('formatChoice');
+    const extraRevisionsEl = document.getElementById('extraRevisions');
+    const projectNotesEl = document.getElementById('projectNotes');
+
+    const visualLabelEl = document.getElementById('visualLabel');
+    const videoLabelEl = document.getElementById('videoLabel');
+    const summaryLinesEl = document.getElementById('summaryLines');
+    const totalDisplayEl = document.getElementById('totalDisplay');
+    const splitDisplayEl = document.getElementById('splitDisplay');
+    const deliveryEstimateEl = document.getElementById('deliveryEstimate');
+
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    const emailBtn = document.getElementById('emailBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    function formatFCFA(num) {
+      return num.toLocaleString('fr-FR') + ' FCFA';
     }
 
-    function stepVal(id, delta) {
-      const el = document.getElementById(id);
-      const next = Math.max(0, (parseInt(el.value, 10) || 0) + delta);
-      el.value = next;
-      recompute();
-    }
-
-    function recompute() {
-      const extraVisuels = Math.max(0, parseInt(document.getElementById('opt-visuels').value, 10) || 0);
-      const extraVideos = Math.max(0, parseInt(document.getElementById('opt-videos').value, 10) || 0);
-      const extraRevisions = Math.max(0, parseInt(document.getElementById('opt-revisions').value, 10) || 0);
-
-      const marque = document.getElementById('brief-marque').value.trim() || 'Produit client';
-      const dimensions = document.getElementById('brief-dimensions').value.trim() || 'Dimensions à préciser';
-      const mentions = document.getElementById('brief-mentions').value.trim() || 'Mentions à préciser';
-
-      const total = 45000 + (extraVisuels * 10000) + (extraVideos * 25000) + (extraRevisions * 7500);
-      const acompte = Math.round(total * 0.5);
-      const solde = total - acompte;
-
-      const totalVisuels = 3 + extraVisuels;
-      const totalVideos = 1 + extraVideos;
-      const totalRevisions = 2 + extraRevisions;
-
-      document.getElementById('out-total').textContent = fmt(total);
-      document.getElementById('out-acompte').textContent = fmt(acompte);
-      document.getElementById('out-solde').textContent = fmt(solde);
-
-      const lines = [
-        '*GAUDIART (Gauvin Digital Art) — DEVIS & BRIEF*',
-        'Produit : ' + marque,
-        'Format / dimensions : ' + dimensions,
-        'Mentions étiquette : ' + mentions,
-        '',
-        '*Offre sélectionnée :*',
-        '• Base Pack Essentiel Produit : 45 000 FCFA (3 visuels fixes + 1 vidéo 9:16 1080p 24 fps avec musique douce & voix off FR)',
-        ...(extraVisuels > 0 ? ['• +' + extraVisuels + ' visuel(s) fixe(s) : ' + fmt(extraVisuels * 10000)] : []),
-        ...(extraVideos > 0 ? ['• +' + extraVideos + ' vidéo(s) 9:16 : ' + fmt(extraVideos * 25000)] : []),
-        ...(extraRevisions > 0 ? ['• +' + extraRevisions + ' tour(s) de révision : ' + fmt(extraRevisions * 7500)] : []),
-        '',
-        '*Livrables & cadre :*',
-        '• ' + totalVisuels + ' visuel(s) fixe(s) + ' + totalVideos + ' vidéo(s) 9:16 (1080p, 24 fps)',
-        '• ' + totalRevisions + ' tour(s) de révision inclus',
-        '• Délai de livraison : 4 jours ouvrés après réception des photos/références produit',
-        '• Validation de l\'image fixe avant production vidéo',
-        '',
-        '*Total : ' + fmt(total) + '*',
-        '• Acompte 50 % à la commande : ' + fmt(acompte),
-        '• Solde 50 % à la livraison : ' + fmt(solde)
-      ];
-
-      document.getElementById('whatsapp-output').value = lines.join('\n');
-    }
-
-    function copyBrief() {
-      const ta = document.getElementById('whatsapp-output');
-      ta.select();
-      ta.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showToast('Message GAUDIART copié pour WhatsApp !');
-      } catch (e) {
-        showToast('Copiez le texte manuellement (Ctrl+C)');
+    function selectPreset(mode) {
+      if (mode === 'pack') {
+        usePackEl.checked = true;
+        visualCountEl.value = 0;
+        videoSlicesEl.value = 0;
+      } else {
+        usePackEl.checked = false;
+        if (parseInt(visualCountEl.value, 10) === 0 && parseInt(videoSlicesEl.value, 10) === 0) {
+          visualCountEl.value = 2;
+          videoSlicesEl.value = 1;
+        }
       }
-      window.getSelection().removeAllRanges();
+      updateQuote();
     }
 
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2600);
+    // Par défaut au chargement : activer le Pack Lancement en démonstration claire
+    usePackEl.checked = true;
+    visualCountEl.value = 0;
+    videoSlicesEl.value = 0;
+
+    function updateQuote() {
+      const isPack = usePackEl.checked;
+      const extraVisuals = Math.max(0, parseInt(visualCountEl.value || '0', 10));
+      const extraSlices = Math.max(0, parseInt(videoSlicesEl.value || '0', 10));
+      const extraRevs = Math.max(0, parseInt(extraRevisionsEl.value || '0', 10));
+
+      if (isPack) {
+        visualLabelEl.textContent = 'Visuels fixes supplémentaires (+10 000 FCFA / unité)';
+        videoLabelEl.textContent = 'Tranches vidéo supplémentaires (+25 000 FCFA / 30 s)';
+      } else {
+        visualLabelEl.textContent = 'Nombre de visuels fixes (10 000 FCFA / unité)';
+        videoLabelEl.textContent = 'Tranches vidéo de 30 s (25 000 FCFA / 30 s)';
+      }
+
+      let total = 0;
+      const lines = [];
+
+      if (isPack) {
+        total += 45000;
+        lines.push({ label: 'Pack Lancement (3 visuels + 1 vidéo 30 s)', amount: 45000 });
+      }
+
+      if (extraVisuals > 0) {
+        const vCost = extraVisuals * 10000;
+        total += vCost;
+        lines.push({
+          label: `${extraVisuals} visuel${extraVisuals > 1 ? 's' : ''} fixe${extraVisuals > 1 ? 's' : ''}${isPack ? ' suppl.' : ''}`,
+          amount: vCost
+        });
+      }
+
+      if (extraSlices > 0) {
+        const vidCost = extraSlices * 25000;
+        total += vidCost;
+        lines.push({
+          label: `${extraSlices} tranche${extraSlices > 1 ? 's' : ''} vidéo (${extraSlices * 30} s max)${isPack ? ' suppl.' : ''}`,
+          amount: vidCost
+        });
+      }
+
+      if (extraRevs > 0) {
+        const rCost = extraRevs * 7500;
+        total += rCost;
+        lines.push({
+          label: `${extraRevs} tour${extraRevs > 1 ? 's' : ''} de révision extra`,
+          amount: rCost
+        });
+      }
+
+      if (lines.length === 0) {
+        lines.push({ label: 'Sélectionnez au moins une prestation', amount: 0 });
+      }
+
+      summaryLinesEl.innerHTML = lines
+        .map(item => `<div class="summary-line"><span>${item.label}</span><strong>${formatFCFA(item.amount)}</strong></div>`)
+        .join('');
+
+      totalDisplayEl.textContent = formatFCFA(total);
+      const half = Math.round(total / 2);
+      splitDisplayEl.innerHTML = `
+        Acompte à la commande (50 %) : <strong>${formatFCFA(half)}</strong><br />
+        Solde à la livraison HD (50 %) : <strong>${formatFCFA(total - half)}</strong>
+      `;
+
+      const totalSlices = (isPack ? 1 : 0) + extraSlices;
+      deliveryEstimateEl.textContent = totalSlices > 2 ? '5 à 7 jours ouvrés' : '4 jours ouvrés';
+
+      const clientName = clientNameEl.value.trim() || 'Non précisé';
+      const notes = projectNotesEl.value.trim() || 'Aucune précision complémentaire';
+      const detailText = lines.map(l => `- ${l.label} : ${formatFCFA(l.amount)}`).join('\n');
+
+      const briefMessage =
+`Bonjour GAUDIART, je souhaite lancer un projet :
+
+• Client / Marque : ${clientName}
+• Secteur : ${projectTypeEl.value}
+• Format principal : ${formatChoiceEl.value}
+
+Détail de l'estimation :
+${detailText}
+
+• Total estimé : ${formatFCFA(total)}
+• Modalités : 50 % à la commande (${formatFCFA(half)}) / 50 % à la livraison (${formatFCFA(total - half)})
+• Précisions : ${notes}`;
+
+      whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(briefMessage)}`;
+      emailBtn.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent('Demande de devis GAUDIART — ' + clientName)}&body=${encodeURIComponent(briefMessage)}`;
+      copyBtn.dataset.brief = briefMessage;
     }
 
-    window.addEventListener('DOMContentLoaded', recompute);
+    [clientNameEl, projectTypeEl, usePackEl, visualCountEl, videoSlicesEl, formatChoiceEl, extraRevisionsEl, projectNotesEl].forEach(el => {
+      el.addEventListener('input', updateQuote);
+      el.addEventListener('change', updateQuote);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = copyBtn.dataset.brief || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        copyFeedback.textContent = 'Brief copié dans le presse-papiers.';
+      } catch {
+        copyFeedback.textContent = 'Sélectionnez et copiez le message depuis WhatsApp ou E-mail.';
+      }
+      setTimeout(() => { copyFeedback.textContent = ''; }, 3500);
+    });
+
+    updateQuote();
+
+    // Lightbox Galerie
+    const lightbox = document.getElementById('lightbox');
+    const lightboxMedia = document.getElementById('lightboxMedia');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.media-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const type = card.dataset.type;
+        const src = card.dataset.src;
+        const title = card.dataset.title;
+
+        lightboxTitle.textContent = title;
+        if (type === 'video') {
+          lightboxMedia.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+        } else {
+          lightboxMedia.innerHTML = `<img src="${src}" alt="${title}" />`;
+        }
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxMedia.innerHTML = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
   </script>
 </body>
 </html>
